@@ -483,6 +483,7 @@ export function createBubbleMergeGame(container, ui) {
   const shakeBtn = container.querySelector('#bm-shake');
   const shakeCntEl = container.querySelector('#bm-shake-cnt');
   const restartBtn = container.querySelector('#bm-restart');
+  const stageOuter = container.querySelector('.bubble-stage-outer');
   const stageWrap = container.querySelector('#bm-stage');
   const kickerEl = container.querySelector('#bm-kicker');
   const burstEl = container.querySelector('#bm-burst');
@@ -517,10 +518,18 @@ export function createBubbleMergeGame(container, ui) {
   }
 
   function resizeCanvas() {
-    const rect = stageWrap.getBoundingClientRect();
+    // 嚴格依剩餘空間計算精準 3:4 等比尺寸，保證正圓永遠是正圓、絕不拉扁
+    const outerRect = stageOuter.getBoundingClientRect();
+    const availW = Math.min(440, Math.max(180, outerRect.width));
+    const availH = Math.max(240, outerRect.height);
+    const exactW = Math.floor(Math.min(availW, availH * (WORLD_W / WORLD_H)));
+    const exactH = Math.floor(exactW * (WORLD_H / WORLD_W));
+    stageWrap.style.width = `${exactW}px`;
+    stageWrap.style.height = `${exactH}px`;
+
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.max(1, Math.round(rect.width * dpr));
-    canvas.height = Math.max(1, Math.round(rect.height * dpr));
+    canvas.width = Math.max(1, Math.round(exactW * dpr));
+    canvas.height = Math.max(1, Math.round(exactH * dpr));
   }
 
   function clampAimX(x) {
@@ -1291,12 +1300,15 @@ export function createBubbleMergeGame(container, ui) {
   }
 
   function render() {
-    const scaleX = canvas.width / WORLD_W;
-    const scaleY = canvas.height / WORLD_H;
+    // 使用單一等比縮放係數（scaleX === scaleY），數學上保證圓形 100% 為正圓
+    const scale = Math.min(canvas.width / WORLD_W, canvas.height / WORLD_H);
+    const offsetX = (canvas.width - WORLD_W * scale) * 0.5;
+    const offsetY = (canvas.height - WORLD_H * scale) * 0.5;
 
     ctx.save();
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.scale(scaleX, scaleY);
+    ctx.translate(offsetX, offsetY);
+    ctx.scale(scale, scale);
 
     // 警戒線
     const inDanger = dangerTimer > 0.05;
@@ -1440,12 +1452,20 @@ export function createBubbleMergeGame(container, ui) {
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('resize', resizeCanvas);
 
+  let resizeObs = null;
+  if (typeof ResizeObserver !== 'undefined') {
+    resizeObs = new ResizeObserver(() => resizeCanvas());
+    resizeObs.observe(stageOuter);
+  }
+
   renderNextPreview();
   resizeCanvas();
+  requestAnimationFrame(resizeCanvas);
   rafId = requestAnimationFrame(loop);
 
   return () => {
     clearKickAnimations();
+    resizeObs?.disconnect();
     cancelAnimationFrame(rafId);
     window.removeEventListener('keydown', onKeyDown);
     window.removeEventListener('resize', resizeCanvas);

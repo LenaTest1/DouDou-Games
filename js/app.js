@@ -1,7 +1,7 @@
 // 主應用程式：大廳路由、主題切換、音效控制、共用彈窗與 Toast
-import { GAMES } from './registry.js?v=34';
-import { sound } from './audio.js?v=29';
-import { storage } from './storage.js?v=29';
+import { GAMES } from './registry.js?v=36';
+import { sound } from './audio.js?v=36';
+import { storage } from './storage.js?v=36';
 
 const mainView = document.getElementById('main-view');
 const btnBack = document.getElementById('btn-back');
@@ -102,6 +102,7 @@ function renderLobby() {
     history.replaceState(null, '', window.location.pathname + window.location.search);
   }
 
+  document.getElementById('app').classList.remove('in-game');
   mainView.classList.remove('game-mode');
   btnBack.classList.add('hidden');
   btnHelp.classList.add('hidden');
@@ -172,6 +173,7 @@ function openGame(gameId) {
   currentGame = game;
   window.location.hash = game.id;
 
+  document.getElementById('app').classList.add('in-game');
   mainView.classList.add('game-mode');
   mainView.innerHTML = '';
   btnBack.classList.remove('hidden');

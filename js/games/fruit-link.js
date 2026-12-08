@@ -551,9 +551,22 @@ export function createFruitLinkGame(container, ui) {
     if (showNotice) ui.showToast('🔀 已重新排列水果！');
   }
 
+  function fitLinkGrid() {
+    if (mode !== 'link') return;
+    const rect = boardWrap.getBoundingClientRect();
+    const availW = Math.max(160, rect.width - 16);
+    const availH = Math.max(160, rect.height - 16);
+    const gap = window.innerWidth <= 520 ? 4 : 5;
+    const cellW = (availW - gap * (cols - 1)) / cols;
+    const cellH = (availH - gap * (rows - 1)) / rows;
+    const cellSize = Math.max(20, Math.floor(Math.min(cellW, cellH)));
+    const gridW = cellSize * cols + gap * (cols - 1);
+    gridEl.style.width = `${gridW}px`;
+    gridEl.style.maxWidth = '100%';
+  }
+
   function renderLinkGrid() {
-    // 依行列比例自動限制最大寬度，確保 6x6 輕鬆難度在桌面也能完整一屏顯示不需捲動
-    boardWrap.style.maxWidth = `min(720px, calc((100dvh - 235px) * ${cols / rows}))`;
+    boardWrap.style.maxWidth = '720px';
     gridEl.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
     gridEl.innerHTML = '';
     svgEl.innerHTML = '';
@@ -606,6 +619,7 @@ export function createFruitLinkGame(container, ui) {
       if (findLinkPlayablePair()) break;
     }
     renderLinkGrid();
+    requestAnimationFrame(fitLinkGrid);
   }
 
   // =========================================================================
@@ -1081,7 +1095,8 @@ export function createFruitLinkGame(container, ui) {
   });
 
   const onResize = () => {
-    if (mode !== 'link') renderStackStage();
+    if (mode === 'link') fitLinkGrid();
+    else renderStackStage();
   };
   window.addEventListener('resize', onResize);
 

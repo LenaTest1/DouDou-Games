@@ -1,8 +1,8 @@
 // 遊戲註冊表：未來新增任何益智小遊戲，只需在這裡註冊一筆設定即可自動出現在大廳
-import { createBubbleMergeGame } from './games/bubble-merge.js?v=34';
-import { createKlotskiGame } from './games/klotski.js?v=29';
-import { createFruitLinkGame } from './games/fruit-link.js?v=29';
-import { storage } from './storage.js?v=29';
+import { createBubbleMergeGame } from './games/bubble-merge.js?v=36';
+import { createKlotskiGame } from './games/klotski.js?v=36';
+import { createFruitLinkGame } from './games/fruit-link.js?v=36';
+import { storage } from './storage.js?v=36';
 
 export const GAMES = [
   {

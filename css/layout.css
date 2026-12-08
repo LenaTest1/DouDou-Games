@@ -110,9 +110,17 @@
   padding: 16px;
 }
 
+.app-shell.in-game {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
 .main-view.game-mode {
-  padding: 10px 12px 14px;
+  padding: 8px 12px 10px;
   max-width: 960px;
+  min-height: 0;
+  overflow: hidden;
 }
 
 /* 大廳 Hero 橫幅 */

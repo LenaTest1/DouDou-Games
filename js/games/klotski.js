@@ -174,9 +174,11 @@ export function createKlotskiGame(container, ui) {
         </div>
       </div>
 
-      <div class="klotski-frame">
-        <div class="klotski-board" id="kl-board">
-          <div class="klotski-exit">出口 EXIT</div>
+      <div class="klotski-stage-outer" id="kl-outer">
+        <div class="klotski-frame" id="kl-frame">
+          <div class="klotski-board" id="kl-board">
+            <div class="klotski-exit">出口 EXIT</div>
+          </div>
         </div>
       </div>
     </div>
@@ -187,6 +189,8 @@ export function createKlotskiGame(container, ui) {
   const bestEl = container.querySelector('#kl-best');
   const undoBtn = container.querySelector('#kl-undo');
   const resetBtn = container.querySelector('#kl-reset');
+  const outerEl = container.querySelector('#kl-outer');
+  const frameEl = container.querySelector('#kl-frame');
   const boardEl = container.querySelector('#kl-board');
 
   const pieceEls = new Map();
@@ -267,7 +271,19 @@ export function createKlotskiGame(container, ui) {
     el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
   }
 
+  function fitKlotskiFrame() {
+    // 嚴格保持 4:5 正比例，確保每顆 1x1 兵與 2x2 曹操永遠為正方格不變形
+    const rect = outerEl.getBoundingClientRect();
+    const availW = Math.min(390, Math.max(180, rect.width - 8));
+    const availH = Math.min(500, Math.max(220, rect.height - 8));
+    const exactW = Math.floor(Math.min(availW, availH * (COLS / ROWS)));
+    const exactH = Math.floor(exactW * (ROWS / COLS));
+    frameEl.style.width = `${exactW}px`;
+    frameEl.style.height = `${exactH}px`;
+  }
+
   function layoutAllPieces() {
+    fitKlotskiFrame();
     measureBoard();
     pieces.forEach((p) => {
       const el = pieceEls.get(p.id);
@@ -557,11 +573,18 @@ export function createKlotskiGame(container, ui) {
   window.addEventListener('pointercancel', finishGlobalDrag);
   window.addEventListener('blur', onWindowBlur);
 
+  let resizeObs = null;
+  if (typeof ResizeObserver !== 'undefined') {
+    resizeObs = new ResizeObserver(() => layoutAllPieces());
+    resizeObs.observe(outerEl);
+  }
+
   loadLevel(0);
   requestAnimationFrame(layoutAllPieces);
 
   return () => {
     activeDrag = null;
+    resizeObs?.disconnect();
     window.removeEventListener('resize', layoutAllPieces);
     window.removeEventListener('pointermove', onGlobalPointerMove);
     window.removeEventListener('pointerup', finishGlobalDrag);
