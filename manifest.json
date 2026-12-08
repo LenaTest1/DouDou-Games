@@ -1,0 +1,18 @@
+{
+  "name": "益智遊樂場 · Puzzle Arcade",
+  "short_name": "益智遊樂場",
+  "description": "專為電腦、Android 與 iOS 手機平板打造的跨裝置益智小遊戲合集",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f3ef",
+  "theme_color": "#5b6cf9",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
