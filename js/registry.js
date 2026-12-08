@@ -1,16 +1,16 @@
 // 遊戲註冊表：未來新增任何益智小遊戲，只需在這裡註冊一筆設定即可自動出現在大廳
-import { createBubbleMergeGame } from './games/bubble-merge.js';
-import { createKlotskiGame } from './games/klotski.js';
-import { createFruitLinkGame } from './games/fruit-link.js';
-import { storage } from './storage.js';
+import { createBubbleMergeGame } from './games/bubble-merge.js?v=34';
+import { createKlotskiGame } from './games/klotski.js?v=29';
+import { createFruitLinkGame } from './games/fruit-link.js?v=29';
+import { storage } from './storage.js?v=29';
 
 export const GAMES = [
   {
     id: 'bubble-merge',
     title: '合成泡泡',
-    subtitle: '物理掉落 · 連鎖合成',
-    tag: '物理益智',
-    description: '滑動瞄準放下水晶泡泡，兩個相同泡泡碰撞就會合成更大的進階泡泡！挑戰合成終極彩虹巨泡。',
+    subtitle: '經典圓形 · 百變形狀雙模式',
+    tag: '雙模式物理',
+    description: '收錄「經典全圓形」與「百變幾何形狀（橢圓、方塊、六角）」雙模式，享受物理彈跳與連鎖合成！',
     gradient: 'linear-gradient(135deg, #38bdf8 0%, #6366f1 55%, #a855f7 100%)',
     coverSvg: `
       <svg class="cover-art" viewBox="0 0 100 100" fill="none">
@@ -27,14 +27,15 @@ export const GAMES = [
     `,
     helpHtml: `
       <ul>
+        <li><strong>雙模式切換</strong>：可自由切換「經典圓形」與「百變形狀（含橢圓、方塊、六角形）」模式。</li>
         <li><strong>電腦操作</strong>：左右移動滑鼠瞄準，點擊左鍵或按空白鍵放下泡泡（也可用左右方向鍵微調）。</li>
         <li><strong>手機／平板操作</strong>：手指按住畫面左右滑動對準位置，<strong>放開手指</strong>即可落下。</li>
-        <li><strong>合成規則</strong>：兩個相同等級的泡泡相撞會合成下一階更大的泡泡，並獲得加分。</li>
+        <li><strong>🦶 踹一腳翻盤技</strong>：每局提供 3 次機會，按下後小女孩會衝過來飛踢框框一腳，把卡住的泡泡全踹起來翻滾、創造連鎖合成！</li>
         <li><strong>注意警戒線</strong>：若泡泡堆疊超過頂部紅線並持續 2.5 秒，本局就會結束！</li>
       </ul>
     `,
     getRecordText() {
-      const best = storage.getBestScore('bubble-merge');
+      const best = Math.max(storage.getBestScore('bubble-merge'), storage.getBestScore('bubble-merge-shapes'));
       return best > 0 ? `最高分 ${best.toLocaleString()}` : '尚未挑戰';
     },
     mount: createBubbleMergeGame,

@@ -88,18 +88,165 @@
 }
 
 /* ==================== 1. 合成泡泡 ==================== */
+.bubble-stage-outer {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  justify-content: center;
+  overflow: visible;
+}
+
 .bubble-stage-wrap {
   position: relative;
   width: 100%;
   max-width: 440px;
   aspect-ratio: 3 / 4;
-  max-height: calc(100dvh - 210px);
+  max-height: calc(100dvh - 252px);
   border-radius: var(--radius-lg);
   background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-subtle) 100%);
   border: 2px solid var(--border-strong);
   box-shadow: var(--shadow-md);
   overflow: hidden;
   touch-action: none;
+  will-change: transform;
+}
+
+/* 衝刺飛踢小女孩覆蓋層（輕量純 SVG 動畫） */
+.kicker-actor {
+  position: absolute;
+  left: -56px;
+  bottom: 13%;
+  width: 136px;
+  height: 146px;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0;
+  transform: translate3d(-96px, 0, 0);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.28));
+}
+
+.kicker-actor .face-fierce {
+  opacity: 0;
+}
+
+.kicker-actor.phase-kick .face-happy {
+  opacity: 0;
+}
+
+.kicker-actor.phase-kick .face-fierce {
+  opacity: 1;
+}
+
+[data-theme="dark"] .kicker-actor {
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.72)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.55));
+}
+
+.kicker-actor.phase-run {
+  opacity: 1;
+  animation: kickerRunIn 0.42s cubic-bezier(0.25, 0.7, 0.4, 1) forwards;
+}
+
+.kicker-actor.phase-kick {
+  opacity: 1;
+  transform: translate3d(0px, -16px, 0) rotate(-8deg);
+  transition: transform 0.1s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.kicker-actor.phase-leave {
+  opacity: 1;
+  animation: kickerRunOut 0.55s ease-in forwards;
+}
+
+/* 小人肢體跑步與飛踢姿態 */
+.kicker-actor .leg-l,
+.kicker-actor .leg-r,
+.kicker-actor .arm-l,
+.kicker-actor .arm-r {
+  transform-box: fill-box;
+  transform-origin: top center;
+}
+
+.kicker-actor.phase-run .leg-l,
+.kicker-actor.phase-leave .leg-l {
+  animation: limbSwingA 0.16s ease-in-out infinite alternate;
+}
+
+.kicker-actor.phase-run .leg-r,
+.kicker-actor.phase-leave .leg-r {
+  animation: limbSwingB 0.16s ease-in-out infinite alternate;
+}
+
+.kicker-actor.phase-run .arm-l,
+.kicker-actor.phase-leave .arm-l {
+  animation: limbSwingB 0.16s ease-in-out infinite alternate;
+}
+
+.kicker-actor.phase-run .arm-r,
+.kicker-actor.phase-leave .arm-r {
+  animation: limbSwingA 0.16s ease-in-out infinite alternate;
+}
+
+.kicker-actor.phase-kick .leg-r {
+  transform: rotate(-78deg) translate(2px, -3px);
+}
+
+.kicker-actor.phase-kick .leg-l {
+  transform: rotate(36deg);
+}
+
+.kicker-actor.phase-kick .arm-r {
+  transform: rotate(-45deg);
+}
+
+.kicker-actor.phase-kick .arm-l {
+  transform: rotate(55deg);
+}
+
+/* 踹中瞬間的漫畫衝擊星芒 */
+.kick-burst {
+  position: absolute;
+  left: -26px;
+  bottom: 20%;
+  width: 92px;
+  height: 92px;
+  pointer-events: none;
+  z-index: 32;
+  opacity: 0;
+}
+
+.kick-burst.boom {
+  animation: burstPop 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes kickerRunIn {
+  0%   { opacity: 0; transform: translate3d(-76px, 0, 0) scaleX(1); }
+  20%  { opacity: 1; transform: translate3d(-56px, -6px, 0) scaleX(1); }
+  55%  { opacity: 1; transform: translate3d(-26px, 0, 0) scaleX(1); }
+  85%  { opacity: 1; transform: translate3d(-6px, -10px, 0) scaleX(1); }
+  100% { opacity: 1; transform: translate3d(0px, -14px, 0) scaleX(1); }
+}
+
+@keyframes kickerRunOut {
+  0%   { opacity: 1; transform: translate3d(0px, 0, 0) scaleX(-1); }
+  35%  { opacity: 1; transform: translate3d(-28px, -6px, 0) scaleX(-1); }
+  100% { opacity: 0; transform: translate3d(-86px, 0, 0) scaleX(-1); }
+}
+
+@keyframes limbSwingA {
+  from { transform: rotate(-36deg); }
+  to   { transform: rotate(36deg); }
+}
+
+@keyframes limbSwingB {
+  from { transform: rotate(36deg); }
+  to   { transform: rotate(-36deg); }
+}
+
+@keyframes burstPop {
+  0%   { opacity: 0; transform: scale(0.3) rotate(-18deg); }
+  28%  { opacity: 1; transform: scale(1.18) rotate(8deg); }
+  100% { opacity: 0; transform: scale(1.45) rotate(22deg); }
 }
 
 .bubble-canvas {

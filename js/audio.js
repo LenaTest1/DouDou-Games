@@ -58,6 +58,24 @@ class SoundEngine {
     this.playTone(320, 0.09, 'sine', 0.12, 180);
   }
 
+  // 合成泡泡「踹一腳」：助跑噠噠聲 -> 砰一聲重踢 -> 搖晃回震
+  playKickRun() {
+    [0, 110, 220, 330].forEach((delay, idx) => {
+      setTimeout(() => {
+        this.playTone(idx % 2 === 0 ? 340 : 420, 0.045, 'triangle', 0.08, 220);
+      }, delay);
+    });
+  }
+
+  playKickHit() {
+    // 低頻重擊「砰！」+ 清脆漫畫撞擊聲
+    this.playTone(150, 0.18, 'sine', 0.24, 48);
+    this.playTone(520, 0.09, 'square', 0.09, 140);
+    setTimeout(() => {
+      this.playTone(260, 0.11, 'triangle', 0.11, 180);
+    }, 110);
+  }
+
   // 泡泡合成音效：等級越高音調越清脆悅耳
   playMerge(level = 1) {
     const base = 280 + Math.min(level, 12) * 52;

@@ -1,5 +1,5 @@
 // 輕量級 Service Worker：支援離線快取與快速載入（僅正式上線網域使用）
-const CACHE_NAME = 'puzzle-arcade-v22';
+const CACHE_NAME = 'puzzle-arcade-v34';
 const ASSETS = [
   './',
   './index.html',

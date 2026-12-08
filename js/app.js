@@ -1,7 +1,7 @@
 // 主應用程式：大廳路由、主題切換、音效控制、共用彈窗與 Toast
-import { GAMES } from './registry.js';
-import { sound } from './audio.js';
-import { storage } from './storage.js';
+import { GAMES } from './registry.js?v=34';
+import { sound } from './audio.js?v=29';
+import { storage } from './storage.js?v=29';
 
 const mainView = document.getElementById('main-view');
 const btnBack = document.getElementById('btn-back');
